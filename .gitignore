@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.log
+.DS_Store
+restaurant-frontend/node_modules/
+restaurant-frontend/build/
