@@ -1,12 +1,19 @@
 import mongoose from "mongoose";
 
-const menuSchema = new mongoose.Schema({
+const menuItemSchema = new mongoose.Schema({
   name: { type: String, required: true },
   price: { type: Number, required: true },
-  category: { type: String, required: true }, // e.g., Starter, Main Course, Dessert
-  description: String, // optional
+  description: { type: String },
+});
+
+const menuCategorySchema = new mongoose.Schema({
+  categoryName: { type: String, required: true },
+  items: [menuItemSchema], // Array of items within each category
+});
+
+const menuSchema = new mongoose.Schema({
   restaurantId: { type: mongoose.Schema.Types.ObjectId, ref: "Restaurant", required: true },
+  categories: [menuCategorySchema], // Array of categories with items
 }, { timestamps: true });
 
-const menu = mongoose.model("menu", menuSchema);
-export default menu;
+export default mongoose.model("Menu", menuSchema);

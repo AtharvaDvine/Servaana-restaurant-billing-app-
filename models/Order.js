@@ -1,17 +1,43 @@
 import mongoose from "mongoose";
 
-const orderSchema = new mongoose.Schema({
-  items: [
-    {
-      menuItem: { type: mongoose.Schema.Types.ObjectId, ref: "menu", required: true },
-      quantity: { type: Number, required: true, min: 1 },
+const orderSchema = new mongoose.Schema(
+  {
+    restaurantId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Restaurant",
+      required: true,
     },
-  ],
-  tableNumber: { type: Number, required: true }, // <-- new field
-  totalAmount: { type: Number, required: true },
-  restaurantId: { type: mongoose.Schema.Types.ObjectId, ref: "Restaurant", required: true },
-  status: { type: String, enum: ["pending", "completed"], default: "pending" },
-}, { timestamps: true });
+    table: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Table",
+      required: true,
+    },
+    items: [
+      {
+        menuItem: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "Menu",
+          required: true,
+        },
+        name: { type: String },
+        price: { type: Number },
+        quantity: { type: Number, required: true, min: 1 },
+      },
+    ],
+    totalAmount: {
+      type: Number,
+      required: true,
+    },
+    status: {
+      type: String,
+      enum: ["pending", "preparing", "served", "completed", "cancelled"],
+      default: "pending",
+    },
+    notes: { type: String },
+    createdBy: { type: String },
+  },
+  { timestamps: true }
+);
 
 const Order = mongoose.model("Order", orderSchema);
 export default Order;
